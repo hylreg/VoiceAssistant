@@ -1,0 +1,23 @@
+# 语音识别
+openai-whisper>=20231117
+SpeechRecognition>=3.10.0
+
+# 语音合成
+pyttsx3>=2.90
+edge-tts>=6.1.0
+
+# LLM框架
+requests>=2.31.0
+
+# 音频处理
+pyaudio>=0.2.14
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# 异步处理
+aiohttp>=3.9.0
+
+# 其他工具
+pathlib2>=2.3.7; python_version < '3.4'
+
