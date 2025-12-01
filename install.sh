@@ -37,12 +37,40 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     # Linux
     echo "🐧 检测到 Linux 系统"
     if command -v apt-get &> /dev/null; then
-        echo "📦 安装 PortAudio 开发库（pyaudio 需要）..."
-        sudo apt-get update
-        sudo apt-get install -y portaudio19-dev python3-dev
+        # 检查是否已安装开发库
+        if ! dpkg -l | grep -q "portaudio19-dev"; then
+            echo "📦 需要安装 PortAudio 开发库（pyaudio 需要）..."
+            # 检查是否有 sudo 权限（非交互式）
+            if sudo -n true 2>/dev/null; then
+                echo "🔧 正在安装 PortAudio 开发库..."
+                sudo apt-get update
+                sudo apt-get install -y portaudio19-dev python3-dev
+            else
+                echo "⚠️  需要 sudo 权限来安装系统依赖"
+                echo "   请手动运行以下命令："
+                echo "   sudo apt-get update"
+                echo "   sudo apt-get install -y portaudio19-dev python3-dev"
+                echo ""
+                echo "   安装完成后，请重新运行此脚本或直接运行: uv sync"
+                exit 1
+            fi
+        else
+            echo "✅ PortAudio 开发库已安装"
+        fi
     elif command -v yum &> /dev/null; then
-        echo "📦 安装 PortAudio 开发库（pyaudio 需要）..."
-        sudo yum install -y portaudio-devel python3-devel
+        if ! rpm -q portaudio-devel &> /dev/null; then
+            echo "📦 需要安装 PortAudio 开发库（pyaudio 需要）..."
+            if sudo -n true 2>/dev/null; then
+                echo "🔧 正在安装 PortAudio 开发库..."
+                sudo yum install -y portaudio-devel python3-devel
+            else
+                echo "⚠️  需要 sudo 权限来安装系统依赖"
+                echo "   请手动运行: sudo yum install -y portaudio-devel python3-devel"
+                exit 1
+            fi
+        else
+            echo "✅ PortAudio 开发库已安装"
+        fi
     else
         echo "⚠️  无法自动安装系统依赖，请手动安装 portaudio 开发库"
     fi
@@ -60,10 +88,7 @@ source .venv/bin/activate
 
 # 安装依赖
 echo "📥 安装项目依赖..."
-uv pip install -r requirements.txt
-
-# 或使用 uv sync（如果支持）
-# uv sync
+uv sync
 
 echo "✅ 安装完成！"
 echo ""
