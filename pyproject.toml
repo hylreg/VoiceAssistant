@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "openai-whisper>=20231117",
-    "speech-recognition>=3.10.0",
+    "SpeechRecognition>=3.10.0",
     "pyttsx3>=2.90",
     "edge-tts>=6.1.0",
     "requests>=2.31.0",
